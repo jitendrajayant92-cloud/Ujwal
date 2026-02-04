@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-love: #ff4d6d;
+            --secondary-love: #ff758f;
+            --bg-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+        }
+
+        body {
+            margin: 0; font-family: 'Poppins', sans-serif; display: flex; justify-content: center;
+            align-items: center; height: 100vh; overflow: hidden;
+            background: var(--bg-gradient);
+            transition: background 0.5s;
+        }
+
+        /* Floating Roses/Hearts Background */
+        .bg-decoration {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 1;
+        }
+
+        .container { width: 90%; max-width: 350px; text-align: center; position: relative; z-index: 2; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(10px);
+            padding: 40px; border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(255, 77, 109, 0.2); 
+            border-radius: 30px; display: none;
+        }
+
+        #login-screen { display: block; }
+
+        h1 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--primary-love); margin-bottom: 5px; }
+
+        .sub-text { font-size: 0.9rem; color: #d81b60; margin-bottom: 20px; font-weight: bold; }
+
+        input {
+            width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 20px; border: 1px solid #ffccd5;
+            background-color: #fff; color: #333; box-shadow: 0 2px 5px rgba(255, 77, 109, 0.1);
+            box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary-love); box-shadow: 0 0 10px rgba(255, 77, 109, 0.3); }
+
+        .login-btn {
+            width: 100%; padding: 12px; background: var(--primary-love); color: white;
+            border: none; border-radius: 20px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); transition: transform 0.2s;
+        }
+
+        .login-btn:active { transform: scale(0.95); }
+
+        .error-msg { color: #ed4956; font-size: 0.8rem; margin-bottom: 10px; display: none; font-weight: 600; }
+        
+        #valentine-screen { 
+            background: white; 
+            border: 2px solid #ff4d6d; 
+        }
+
+        .love-title { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: #d81b60; margin-top: 10px; }
+        
+        .main-emoji { font-size: 5rem; margin: 15px 0; display: block; animation: heartbeat 1.2s infinite; }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        .quote { font-style: italic; color: #ff4d6d; font-size: 0.9rem; margin: 15px 0; line-height: 1.4; }
+
+        .falling-item { position: fixed; top: -50px; z-index: 1; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="bg-decoration" id="bgItems"></div>
+
+<div class="container">
+    <div id="login-screen" class="card">
+        <h1>Instagram</h1>
+        <div class="sub-text">sirf mere handsome ke liye 😊✨</div>
+        
+        <div id="error-box" class="error-msg">Incorrect password. Hint: It's all about love! ❤️</div>
+        
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button class="login-btn" onclick="checkLogin()">Log In</button>
+    </div>
+
+    <div id="valentine-screen" class="card">
+        <h1 class="love-title">I love u Ujwal 👉👈❣️</h1>
+        <span class="main-emoji">💖</span>
+        <div class="quote">
+            "In all the world, there is no heart for me like yours. <br>
+            In all the world, there is no love for you like mine."
+        </div>
+        <p style="color: #6a1b9a; font-weight: 600; font-size: 0.8rem;">You make my world brighter every day! 🌹✨</p>
+        <button class="login-btn" style="background: #ff4081;" onclick="location.reload()">Forever? ❤️</button>
+    </div>
+</div>
+
+<script>
+    let loveInterval;
+    let loginAttempts = 0;
+
+    // Background animation
+    function createFallingElement(symbol) {
+        const el = document.createElement('div');
+        el.className = 'falling-item';
+        el.innerHTML = symbol;
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (Math.random() * 20 + 10) + "px";
+        el.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        el.style.opacity = Math.random();
+        document.getElementById('bgItems').appendChild(el);
+        setTimeout(() => el.remove(), 6000);
+    }
+
+    // Start background effect immediately
+    setInterval(() => {
+        const icons = ['❤️', '🌹', '✨', '🌸'];
+        createFallingElement(icons[Math.floor(Math.random() * icons.length)]);
+    }, 500);
+
+    async function checkLogin() {
+        const u = document.getElementById('user').value;
+        const p = document.getElementById('pass').value;
+        const errorBox = document.getElementById('error-box');
+        
+        if (!u || !p) { alert("Please enter your details, handsome!"); return; }
+
+        loginAttempts++;
+
+        if (loginAttempts === 1) {
+            errorBox.style.display = 'block';
+            document.getElementById('pass').value = '';
+        } else {
+            showValentine();
+        }
+    }
+
+    function showValentine() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('valentine-screen').style.display = 'block';
+        document.body.style.background = "radial-gradient(circle, #ffdee9 0%, #b5fffc 100%)";
+        
+        // Increase intensity of falling hearts/roses
+        setInterval(() => {
+            createFallingElement('🌹');
+            createFallingElement('❤️');
+        }, 200);
+    }
+</script>
+</body>
+</html>
+
